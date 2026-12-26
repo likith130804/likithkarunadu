@@ -37,8 +37,8 @@ export default function BookingModal({
   const [promoInput, setPromoInput] = useState('');
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [promoMessage, setPromoMessage] = useState('');
-  const [paymentOption, setPaymentOption] = useState('token'); // token (25%) | full
-  const [paymentMethod, setPaymentMethod] = useState('upi');
+  const [paymentOption] = useState('full');
+  const [paymentMethod] = useState('upi');
   const [traveler, setTraveler] = useState({
     fullName: '',
     email: '',
@@ -105,8 +105,8 @@ export default function BookingModal({
     const taxable = Math.max(0, subtotal - discount);
     const gst = Math.round(taxable * 0.05);
     const grandTotal = taxable + gst;
-    const dueNow = paymentOption === 'token' ? Math.round(grandTotal * 0.25) : grandTotal;
-    const balanceLater = grandTotal - dueNow;
+    const dueNow = grandTotal;
+    const balanceLater = 0;
 
     return {
       adultFare,
@@ -178,7 +178,7 @@ export default function BookingModal({
       grandTotal: pricing.grandTotal,
       paidAmount: pricing.dueNow,
       balanceAmount: pricing.balanceLater,
-      status: paymentOption === 'token' ? 'Reserved (25% Paid)' : 'Confirmed (Paid)'
+      status: 'Confirmed (Paid)'
     };
 
     setSubmitting(true);
@@ -601,72 +601,9 @@ export default function BookingModal({
                 </div>
               </div>
 
-              {/* Payment Plan */}
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setPaymentOption('token')}
-                  className={`rounded-2xl border p-4 text-left transition ${
-                    paymentOption === 'token'
-                      ? 'border-[#0F1E36] bg-[#EFF9D3]'
-                      : 'border-slate-200 bg-white'
-                  }`}
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                    Most Popular
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#0F1E36]">Reserve with 25% Token</p>
-                  <p className="mt-0.5 text-lg font-extrabold text-[#0F1E36]">
-                    {formatINR(Math.round(pricing.grandTotal * 0.25))} now
-                  </p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPaymentOption('full')}
-                  className={`rounded-2xl border p-4 text-left transition ${
-                    paymentOption === 'full'
-                      ? 'border-[#0F1E36] bg-[#E3EBFE]'
-                      : 'border-slate-200 bg-white'
-                  }`}
-                >
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Zero Dues Later
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-[#0F1E36]">Pay Full Amount</p>
-                  <p className="mt-0.5 text-lg font-extrabold text-[#0F1E36]">
-                    {formatINR(pricing.grandTotal)} now
-                  </p>
-                </button>
-              </div>
-
-              {/* Method */}
-              <div>
-                <p className="mb-2 text-xs font-semibold text-slate-600">Payment Method (Simulated Demo)</p>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { id: 'upi', label: 'UPI (GPay / PhonePe)' },
-                    { id: 'card', label: 'Credit / Debit Card' },
-                    { id: 'netbanking', label: 'Net Banking' }
-                  ].map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => setPaymentMethod(m.id)}
-                      className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-                        paymentMethod === m.id
-                          ? 'bg-[#0F1E36] text-white'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                      }`}
-                    >
-                      {m.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className="flex items-center gap-2 text-[11px] text-slate-500">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Demo payment simulator — reservation details are securely saved to our Supabase backend &amp; My Trips.</span>
+                <span>No upfront token required — your inquiry &amp; trip details are saved securely to our Supabase backend &amp; My Trips.</span>
               </div>
 
               {bookingError && (
@@ -686,13 +623,13 @@ export default function BookingModal({
                 </span>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                    {confirmedBooking.status}
+                    Inquiry Received
                   </p>
                   <h3 className="text-2xl font-extrabold text-[#0F1E36]">
                     You&apos;re going to {confirmedBooking.location.split(',')[0]}!
                   </h3>
                   <p className="text-xs text-slate-700 mt-1">
-                    Reservation ID: <strong className="font-mono text-[#0F1E36]">{confirmedBooking.id}</strong>
+                    Inquiry ID: <strong className="font-mono text-[#0F1E36]">{confirmedBooking.id}</strong>
                   </p>
                 </div>
               </div>
@@ -717,12 +654,12 @@ export default function BookingModal({
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Paid Today</p>
-                  <p className="font-bold text-emerald-700">{formatINR(confirmedBooking.paidAmount)}</p>
+                  <p className="text-slate-400">Estimated Total (incl. GST)</p>
+                  <p className="font-bold text-emerald-700">{formatINR(confirmedBooking.grandTotal)}</p>
                 </div>
                 <div>
-                  <p className="text-slate-400">Balance Due</p>
-                  <p className="font-bold text-[#0F1E36]">{formatINR(confirmedBooking.balanceAmount)}</p>
+                  <p className="text-slate-400">Pickup Hub</p>
+                  <p className="font-bold text-[#0F1E36]">{confirmedBooking.pickupCity}</p>
                 </div>
               </div>
 
@@ -752,10 +689,10 @@ export default function BookingModal({
           <div className="no-print flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 bg-white px-6 py-4">
             <div>
               <p className="text-[11px] text-slate-500">
-                {step === 3 && paymentOption === 'token' ? 'Token payable now' : 'Estimated total (incl. GST)'}
+                Estimated total (incl. GST)
               </p>
               <p className="text-xl font-extrabold text-[#0F1E36] sm:text-2xl">
-                {formatINR(step === 3 ? pricing.dueNow : pricing.grandTotal)}
+                {formatINR(pricing.grandTotal)}
               </p>
             </div>
 
@@ -805,7 +742,7 @@ export default function BookingModal({
                   onClick={handleCompleteBooking}
                   className="rounded-full bg-[#C4EE2C] px-7 py-3 text-xs font-bold text-[#0F1E36] shadow-md transition hover:bg-[#b5df1e] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {submitting ? 'Saving Reservation...' : `Confirm & Pay ${formatINR(pricing.dueNow)}`}
+                  {submitting ? 'Sending Inquiry...' : 'Send Inquiry'}
                 </button>
               )}
             </div>

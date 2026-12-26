@@ -48,7 +48,7 @@ const emit = defineEmits(['close', 'pay-balance', 'cancel-booking']);
           <Ticket class="mx-auto h-10 w-10 text-slate-300" />
           <p class="mt-3 text-sm font-bold text-[#0F1E36]">No reservations yet</p>
           <p class="mt-1 text-xs text-slate-500">
-            Book any Karnataka tour with a 25% token and it will appear right here.
+            Submit an inquiry for any Karnataka tour and it will appear right here.
           </p>
         </div>
 

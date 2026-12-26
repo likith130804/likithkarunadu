@@ -53,7 +53,7 @@ export default function Footer({ onBookNow }) {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white/50">Trust &amp; Support</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>KSTDC &amp; Eco-Tourism Partner</li>
-              <li>25% Token Seat Hold</li>
+              <li>Instant Inquiry &amp; Callback</li>
               <li>UPI, Cards &amp; NetBanking</li>
               <li className="text-[#C4EE2C] font-semibold">{BRAND.phone}</li>
             </ul>

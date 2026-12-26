@@ -139,7 +139,7 @@ export const WHY_CHOOSE_US = [
   },
   {
     title: 'Customize Any Trip',
-    desc: 'Weekend backpacker batch, family pilgrimage + heritage loop, or private honeymoon — reserve with just a 25% token.',
+    desc: 'Weekend backpacker batch, family pilgrimage + heritage loop, or private honeymoon — send an inquiry in seconds with transparent pricing.',
     bg: 'bg-[#FBE0F0]',
     iconBg: 'bg-white/80',
     icon: 'sliders'
@@ -811,14 +811,14 @@ export const TESTIMONIALS = [
     trip: 'Kabini Backwaters Safari',
     rating: 5,
     quote:
-      'Booking with just a 25% token made planning effortless. Watching elephants drink beside golden reflections at Kabini is a core memory now.'
+      'Sending an inquiry and customizing our dates made planning effortless. Watching elephants drink beside golden reflections at Kabini is a core memory now.'
   }
 ];
 
 export const FAQS = [
   {
-    q: 'How does the 25% token reservation work?',
-    a: 'You can lock your seats on any upcoming Karnataka batch by paying just 25% of the total fare today. The remaining 75% is due 5 days before departure (or can be settled right inside the My Trips drawer).'
+    q: 'How does tour booking and inquiry work?',
+    a: 'Select your preferred Karnataka package, batch date, pickup city, and room preference, then click Send Inquiry. No upfront token is required — our Bengaluru team confirms availability and shares final next steps.'
   },
   {
     q: 'Which pickup cities do you operate from?',

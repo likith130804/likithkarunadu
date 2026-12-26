@@ -65,7 +65,7 @@ const resetFilters = () => {
           </h2>
           <p class="mt-2 max-w-xl text-sm text-slate-600 sm:text-base">
             Pick from weekend treks, UNESCO heritage walks, royal palace trails, and luxury
-            wildlife safaris. Reserve any seat with just a 25% token.
+            wildlife safaris. Send an inquiry in seconds with transparent INR pricing.
           </p>
         </div>
         <div class="inline-flex items-center gap-2 rounded-full bg-[#EFF9D3] px-4 py-2 text-xs font-bold text-[#0F1E36]">
